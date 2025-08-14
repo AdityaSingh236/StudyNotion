@@ -1,0 +1,18 @@
+const mongoose = require("mongoose");
+
+const sectionSchema = new mongoose.Schema({
+    sectionName : {
+        type : String,
+        require:true,
+    },
+
+    subSection : [
+        {
+            type : mongoose.Schema.Types.ObjectId,
+            require : true,
+            ref : "Subsection",
+        }
+    ],
+});
+
+module.exports = mongoose.model("Section", sectionSchema);
